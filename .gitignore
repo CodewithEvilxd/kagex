@@ -1,0 +1,23 @@
+# Binaries and build artifacts
+/_out/
+*.exe
+*.test
+
+# Logs, caches, and local databases
+*.db
+*.log
+__pycache__/
+*.pyc
+*.pyo
+
+# Env and secret files
+.env
+.env.*
+!.env.example
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*~

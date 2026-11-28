@@ -1,0 +1,712 @@
+@import "tailwindcss";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Sakuga VFX + Kagex ASCII design tokens.
+ * Palette and chunky cel surfaces match finktheartist/sakuga-vfx,
+ * paired with crisp terminal/ASCII diagrams and pixel dithering.
+ */
+:root {
+  color-scheme: light;
+
+  --font-display: "Nunito Variable", "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-hand: "Kalam", "Patrick Hand", cursive, sans-serif;
+
+  /* sakuga-vfx page & control tokens */
+  --sk-page: #ffffff;
+  --sk-ink: #1d1a4a;
+  --sk-mute: #69639a;
+  --sk-line: #dcdaf0;
+  --sk-chip: #f4f3fc;
+  --sk-soft: #b8b3ff;
+  --sk-pri: #8f8df7;
+  --sk-pri-deep: #5a4fd8;
+  --sk-acc: #ff5fa8;
+  --sk-track: #c9cbe0;
+  --sk-r: 15px;
+  --sk-bw: 3.2px;
+  --sk-sh: 6px 7px 0 var(--sk-soft);
+
+  /* semantic aliases */
+  --kx-bg: var(--sk-page);
+  --kx-panel: var(--sk-page);
+  --kx-panel-2: var(--sk-chip);
+  --kx-fg: var(--sk-ink);
+  --kx-fg-muted: #524c84;
+  --kx-fg-dim: #464078;
+  --kx-line: var(--sk-line);
+  --kx-line-strong: var(--sk-ink);
+
+  --kx-orange: var(--sk-pri-deep);
+  --kx-orange-hover: var(--sk-acc);
+  --kx-orange-press: var(--sk-ink);
+  --kx-orange-ink: var(--sk-page);
+  --kx-orange-tint: rgb(143 141 247 / 0.14);
+  --kx-orange-glow: rgb(184 179 255 / 0.35);
+
+  --kx-kiln: var(--sk-chip);
+  --kx-kiln-dark: var(--sk-page);
+  --kx-kiln-text: var(--sk-ink);
+  --kx-kiln-muted: var(--sk-mute);
+
+  --kx-amber: #f2a93b;
+  --kx-red: #e5484d;
+
+  /* shadcn defaults */
+  --background: var(--sk-page);
+  --foreground: var(--sk-ink);
+  --card: var(--sk-page);
+  --card-foreground: var(--sk-ink);
+  --popover: var(--sk-page);
+  --popover-foreground: var(--sk-ink);
+  --primary: var(--sk-ink);
+  --primary-foreground: var(--sk-page);
+  --secondary: var(--sk-chip);
+  --secondary-foreground: var(--sk-ink);
+  --muted: var(--sk-chip);
+  --muted-foreground: var(--kx-fg-muted);
+  --accent: var(--sk-pri);
+  --accent-foreground: var(--sk-page);
+  --destructive: var(--kx-red);
+  --border: var(--sk-line);
+  --input: var(--sk-line);
+  --ring: var(--sk-acc);
+  --radius: 0.9375rem;
+
+  --kx-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --kx-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@theme inline {
+  --font-display: "Nunito Variable", "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-hand: "Kalam", "Patrick Hand", cursive, sans-serif;
+
+  --color-bg: var(--kx-bg);
+  --color-panel: var(--kx-panel);
+  --color-panel-2: var(--kx-panel-2);
+  --color-fg: var(--kx-fg);
+  --color-fg-muted: var(--kx-fg-muted);
+  --color-fg-dim: var(--kx-fg-dim);
+  --color-line: var(--kx-line);
+  --color-line-strong: var(--kx-line-strong);
+  --color-ink: var(--sk-ink);
+  --color-mute: var(--sk-mute);
+  --color-chip: var(--sk-chip);
+  --color-soft: var(--sk-soft);
+  --color-pri: var(--sk-pri);
+  --color-pri-deep: var(--sk-pri-deep);
+  --color-acc: var(--sk-acc);
+  --color-track: var(--sk-track);
+  --color-orange: var(--kx-orange);
+  --color-orange-hover: var(--kx-orange-hover);
+  --color-orange-press: var(--kx-orange-press);
+  --color-orange-ink: var(--kx-orange-ink);
+  --color-orange-tint: var(--kx-orange-tint);
+  --color-amber: var(--kx-amber);
+  --color-red: var(--kx-red);
+  --color-kiln: var(--kx-kiln);
+  --color-kiln-dark: var(--kx-kiln-dark);
+  --color-kiln-text: var(--kx-kiln-text);
+  --color-kiln-muted: var(--kx-kiln-muted);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 15px;
+  --radius-xl: 18px;
+
+  --ease-kx-out: var(--kx-ease-out);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    background: var(--sk-page);
+    color: var(--sk-ink);
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 84px;
+    overflow-x: clip;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    background: var(--sk-page);
+    color: var(--sk-ink);
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    color: var(--sk-ink);
+  }
+  ::selection {
+    background: rgb(184 179 255 / 0.48);
+    color: var(--sk-ink);
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--sk-acc);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Sakuga VFX overlay canvas */
+canvas.sakuga-fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2147483000;
+}
+
+@layer components {
+  /* Core Sakuga button surface: exact 3.2px ink border, 15px radius, 6px 7px hard periwinkle shadow, italic 800 display font */
+  .sk-btn {
+    border: var(--sk-bw) solid var(--sk-ink);
+    border-radius: var(--sk-r);
+    background: var(--sk-page);
+    color: var(--sk-ink);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    box-shadow: var(--sk-sh);
+    touch-action: manipulation;
+    will-change: transform;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      box-shadow 160ms var(--kx-ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .sk-btn:hover {
+      background: var(--sk-chip);
+    }
+    .sk-btn-alt:hover {
+      background: var(--sk-chip);
+    }
+  }
+
+  .sk-btn-alt {
+    background: var(--sk-page);
+    box-shadow: var(--sk-sh);
+  }
+
+  /* Single-frame inverted impact state from sakuga-vfx .btn.inv */
+  .sk-btn-inv,
+  .sk-btn-inv:hover {
+    background: var(--sk-ink) !important;
+    color: var(--sk-page) !important;
+    box-shadow: none !important;
+  }
+
+  /* Kagex cel parallelogram pill/badge (.sk-pill) */
+  .sk-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 13px;
+    border: 2px solid var(--sk-ink);
+    border-radius: 6px;
+    background: var(--sk-page);
+    color: var(--sk-ink);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: 3px 3px 0 var(--sk-soft);
+    transform: skewX(-12deg);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease,
+      color 150ms ease,
+      box-shadow 150ms var(--kx-ease-out),
+      transform 160ms var(--kx-ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .sk-pill:hover {
+      border-color: var(--sk-ink);
+      background: var(--sk-chip);
+      box-shadow: 4px 4px 0 var(--sk-acc);
+      transform: skewX(-12deg) translate(-1px, -1px);
+    }
+  }
+
+  .sk-pill:active {
+    transform: skewX(-12deg) translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--sk-soft);
+  }
+
+  /* Gallery outer hairline card (.card) & chunky cel interactive card */
+  .sk-card {
+    border: 1.5px solid var(--sk-line);
+    border-radius: 18px;
+    background: var(--sk-page);
+  }
+
+  .sk-cel-card {
+    border: var(--sk-bw) solid var(--sk-ink);
+    border-radius: 18px;
+    background: var(--sk-page);
+    box-shadow: var(--sk-sh);
+  }
+}
+
+/* Skewed highlight metric badge (inspired by sakuga-progress .pct) */
+.sk-badge {
+  display: inline-block;
+  padding: 3px 11px 4px;
+  border: 2.5px solid var(--sk-ink);
+  background: var(--sk-page);
+  color: var(--sk-ink);
+  box-shadow: 5px 5px 0 var(--sk-acc);
+  transform: skewX(-12deg);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+}
+
+.sk-badge > span {
+  display: inline-block;
+  transform: skewX(12deg);
+}
+
+/* Inline code chip matching .note code */
+.sk-code-chip {
+  padding: 1px 6px;
+  border: 1px solid var(--sk-line);
+  border-radius: 6px;
+  background: var(--sk-chip);
+  color: var(--sk-pri-deep);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+/* Blinking block caret */
+@keyframes kx-caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.kx-caret {
+  display: inline-block;
+  color: var(--sk-acc);
+  animation: kx-caret 1.1s steps(1) infinite;
+}
+
+/* Soft lavender glow behind hero visual */
+.kx-hero-glow {
+  background: radial-gradient(60% 55% at 70% 50%, var(--kx-orange-glow), transparent 72%);
+}
+
+/* Right-edge fade for horizontally scrolling command rows */
+.kx-fade-right {
+  mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
+}
+
+/* Crisp dithered lavender dot-matrix header strip on install/code cel cards */
+.kx-kiln-panel {
+  background-color: var(--sk-page);
+  background-image:
+    radial-gradient(circle at 100% 0%, rgb(184 179 255 / 0.16), transparent 60%);
+  color: var(--sk-ink);
+}
+
+/* Every section carries a subtle top-right periwinkle bloom */
+.kx-section {
+  background-image: radial-gradient(44% 58% at 100% 0%, rgb(184 179 255 / 0.14), transparent 72%);
+}
+
+/* Dashed pixel bar: periwinkle/pink cells fading out leftward */
+.kx-pixel-dash {
+  background: repeating-linear-gradient(90deg, var(--sk-pri) 0 6px, var(--sk-acc) 6px 8px, transparent 8px 11px);
+  mask-image: linear-gradient(270deg, #000 24%, rgb(0 0 0 / 0.2));
+}
+
+/* Thin, quiet scrollbars inside code panels */
+.kx-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sk-soft) transparent;
+}
+
+/* Sakuga Progress diagonal glossy shine stripes (progress.js) */
+.sk-prog-fill {
+  position: relative;
+  background: var(--sk-acc);
+  border-right: 3px solid var(--sk-ink);
+}
+.sk-prog-fill[data-full="true"] {
+  border-right-width: 0;
+}
+.sk-prog-fill::before,
+.sk-prog-fill::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  height: 11px;
+  border-radius: 2px;
+  background: #ffffff;
+  opacity: 0.92;
+  transform: skewX(-28deg);
+}
+.sk-prog-fill::before {
+  left: 18px;
+  width: 10px;
+}
+.sk-prog-fill::after {
+  left: 34px;
+  width: 6px;
+}
+
+/* Sakuga Tooltip pointer triangle (tracks --tip-arrow-x across viewport clamping) */
+.sk-tip-bubble::after {
+  content: "";
+  position: absolute;
+  left: var(--tip-arrow-x, 50%);
+  top: 100%;
+  margin-left: -9px;
+  border: 9px solid transparent;
+  border-top: 12px solid var(--sk-ink);
+}
+.sk-tip-bubble::before {
+  content: "";
+  position: absolute;
+  left: var(--tip-arrow-x, 50%);
+  top: calc(100% - 4.5px);
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top: 8.5px solid var(--sk-page);
+  z-index: 1;
+}
+.sk-tip-bubble[data-placement="bottom"]::after {
+  top: auto;
+  bottom: 100%;
+  border-top-color: transparent;
+  border-bottom: 12px solid var(--sk-ink);
+}
+.sk-tip-bubble[data-placement="bottom"]::before {
+  top: auto;
+  bottom: calc(100% - 4.5px);
+  border-top-color: transparent;
+  border-bottom: 8.5px solid var(--sk-page);
+}
+
+/* Sakuga Checkbox animated SVG stroke */
+.sk-chk-svg {
+  stroke-dasharray: 32;
+  stroke-dashoffset: 32;
+  transition: stroke-dashoffset 240ms cubic-bezier(0.2, 0.9, 0.3, 1) 60ms;
+}
+.sk-chk-on .sk-chk-svg {
+  stroke-dashoffset: 0;
+}
+
+/* Sakuga Slider thumb speech bubble pointer */
+.sk-sld-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-left: -5px;
+  border: 5px solid transparent;
+  border-top: 7px solid var(--sk-ink);
+}
+
+/* Section entrance reveal */
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(8px);
+}
+[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 500ms var(--kx-ease-out),
+    transform 500ms var(--kx-ease-out);
+}
+
+/* Command output line stagger */
+[data-stream="hidden"] .kx-line {
+  opacity: 0;
+}
+[data-stream="shown"] .kx-line {
+  transition: opacity 160ms var(--kx-ease-out);
+  transition-delay: calc(var(--i, 0) * 40ms);
+}
+[data-stream="hidden"] .kx-bar {
+  transform: scaleX(0);
+}
+[data-stream="shown"] .kx-bar {
+  transition: transform 320ms var(--kx-ease-out);
+  transition-delay: calc(var(--i, 0) * 40ms);
+}
+
+/* VengeanceUI BorderBeam keyframe */
+@keyframes vui-border-beam {
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+/* VengeanceUI LineHoverLink styles */
+.vui-link-hover {
+  cursor: pointer;
+  position: relative;
+  display: inline-flex;
+  width: fit-content;
+  white-space: nowrap;
+  color: currentColor;
+  text-decoration: none;
+  outline: none;
+}
+
+.vui-link-hover::before,
+.vui-link-hover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  height: 2px;
+  background: var(--sk-acc);
+  pointer-events: none;
+}
+
+.vui-link-hover--double::before {
+  transform: scale3d(0, 1, 1);
+  transform-origin: 100% 50%;
+  transition: transform 0.28s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.vui-link-hover--double:hover::before,
+.vui-link-hover--double:focus-visible::before {
+  transform: scale3d(1, 1, 1);
+  transform-origin: 0% 50%;
+  transition-timing-function: cubic-bezier(0.4, 1, 0.8, 1);
+}
+.vui-link-hover--double::after {
+  top: calc(100% + 4px);
+  background: var(--sk-pri);
+  transform: scale3d(0, 1, 1);
+  transform-origin: 0% 50%;
+  transition: transform 0.28s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.vui-link-hover--double:hover::after,
+.vui-link-hover--double:focus-visible::after {
+  transform: scale3d(1, 1, 1);
+  transform-origin: 100% 50%;
+  transition-timing-function: cubic-bezier(0.4, 1, 0.8, 1);
+}
+
+/* VengeanceUI CornerButton styles (Kagex cel-ink periwinkle/pink theme) */
+.vui-corner-wrap {
+  --dot-size: 6px;
+  --line-weight: 1.5px;
+  --speed: 0.28s;
+  --dot-color: var(--sk-ink);
+  --line-color: var(--sk-pri-deep);
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.45rem 0.55rem;
+  border-radius: 16px;
+  background-color: transparent;
+  transition: background-color 0.25s ease-in-out;
+  user-select: none;
+}
+.vui-corner-wrap:has(.vui-corner-btn:hover) {
+  background-color: rgb(184 179 255 / 0.22);
+}
+.vui-corner-btn {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.35rem;
+  background: var(--sk-pri);
+  border: 2.8px solid var(--sk-ink);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.015em;
+  border-radius: 13px;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 var(--sk-soft);
+  transition:
+    background-color 0.18s ease-in-out,
+    transform 0.18s ease-in-out,
+    box-shadow 0.18s ease-in-out,
+    border-radius 0.25s ease-in-out;
+}
+.vui-corner-btn:hover {
+  background: var(--sk-pri-deep);
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 var(--sk-acc);
+  border-radius: 16px;
+}
+.vui-corner-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--sk-soft);
+}
+.vui-corner-dot {
+  position: absolute;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  background-color: var(--dot-color);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease-in-out;
+}
+.vui-corner-dot.top.left { top: 45%; left: 18%; }
+.vui-corner-dot.top.right { top: 45%; right: 18%; }
+.vui-corner-dot.bottom.right { bottom: 45%; right: 18%; }
+.vui-corner-dot.bottom.left { bottom: 45%; left: 18%; }
+.vui-corner-wrap:has(.vui-corner-btn:hover) .vui-corner-dot.top.left {
+  top: -3px; left: -3px; opacity: 1;
+}
+.vui-corner-wrap:has(.vui-corner-btn:hover) .vui-corner-dot.top.right {
+  top: -3px; right: -3px; opacity: 1; transition-delay: 0.06s;
+}
+.vui-corner-wrap:has(.vui-corner-btn:hover) .vui-corner-dot.bottom.right {
+  bottom: -3px; right: -3px; opacity: 1; transition-delay: 0.12s;
+}
+.vui-corner-wrap:has(.vui-corner-btn:hover) .vui-corner-dot.bottom.left {
+  bottom: -3px; left: -3px; opacity: 1; transition-delay: 0.18s;
+}
+.vui-corner-line {
+  position: absolute;
+  pointer-events: none;
+  transition: transform 0.28s ease-in-out, opacity 0.2s ease-in-out;
+  opacity: 0;
+}
+.vui-corner-line.horizontal {
+  height: var(--line-weight);
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 4px,
+    var(--line-color) 4px 8px
+  );
+}
+.vui-corner-line.vertical {
+  width: var(--line-weight);
+  height: 100%;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 4px,
+    var(--line-color) 4px 8px
+  );
+}
+.vui-corner-line.top { top: 0; transform: scaleX(0); transform-origin: top left; }
+.vui-corner-line.bottom { bottom: 0; transform: scaleX(0); transform-origin: bottom right; }
+.vui-corner-line.left { left: 0; transform: scaleY(0); transform-origin: bottom left; }
+.vui-corner-line.right { right: 0; transform: scaleY(0); transform-origin: top right; }
+.vui-corner-wrap:has(.vui-corner-btn:hover) .vui-corner-line {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Kagex signature skewed cel parallelogram container & upright text helpers */
+.kx-para {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid var(--sk-ink);
+  border-radius: 6px;
+  transform: skewX(-12deg);
+  box-shadow: 3px 3px 0 var(--sk-soft);
+  transition:
+    transform 160ms var(--kx-ease-out),
+    box-shadow 160ms var(--kx-ease-out),
+    background-color 160ms ease;
+}
+
+.kx-unskew {
+  display: inline-flex;
+  align-items: center;
+  transform: skewX(12deg);
+}
+
+.kx-para-hover:hover {
+  transform: skewX(-12deg) translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--sk-acc);
+}
+
+@keyframes kx-twinkle {
+  0%, 100% {
+    transform: scale(0.92) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.16) rotate(14deg);
+    opacity: 1;
+  }
+}
+
+.kx-twinkle {
+  animation: kx-twinkle 2.6s ease-in-out infinite;
+}
+
+/* Subtle iPad GoodNotes dot-grid paper backdrop for Architecture notebook cards */
+.kx-notes-paper {
+  background-color: var(--sk-page);
+  background-image: radial-gradient(rgb(184 179 255 / 0.38) 1.15px, transparent 1.15px);
+  background-size: 16px 16px;
+}

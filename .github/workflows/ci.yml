@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  go:
+    name: Go (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Check formatting
+        run: test -z "$(gofmt -l .)"
+      - name: Vet host
+        run: go vet ./...
+      - name: Vet Linux and Windows (arm64 & amd64)
+        run: |
+          GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go vet ./...
+          GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go vet ./...
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go vet ./...
+          GOOS=windows GOARCH=arm64 CGO_ENABLED=0 go vet ./...
+      - name: Unit tests
+        run: go test -race ./...
+      - name: Build guest agent
+        run: make agent
+      - name: Build host binaries
+        run: make build
+      - name: Cross-build Linux and Windows binaries
+        if: runner.os == 'Linux'
+        run: make build-windows
+
+  web:
+    name: Web (Next.js)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Lint
+        run: bun run lint
+      - name: Typecheck
+        run: bunx next typegen && bunx tsc --noEmit
+      - name: Production build
+        run: bun run build

@@ -1,0 +1,39 @@
+name: Bug Report
+description: Report an issue with Kagex (sandboxd, sandboxctl, sandbox-mcp, or guest microVMs)
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue with Kagex. Please run `sandboxd doctor` and `sandboxctl doctor` before submitting.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Exact `sandboxctl` commands or MCP tool calls.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Host OS & Architecture
+      options:
+        - macOS (Apple Silicon)
+        - Linux (KVM arm64)
+        - Linux (KVM amd64)
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Doctor & Daemon Logs
+      description: Output of `sandboxd doctor`, `sandboxctl doctor`, or relevant lines from `sandboxd.log`.
+      render: bash
