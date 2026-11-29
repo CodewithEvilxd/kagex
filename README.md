@@ -479,7 +479,7 @@ bun run lint && bunx next typegen && bunx tsc --noEmit && bun run build
 
 ```text
 kagex/
-├── .github/                  # CI workflows (Go + Next.js web), Dependabot & issue/PR templates
+├── .github/                  # CI workflows (Go + Next.js web) & issue/PR templates
 ├── cmd/                      # Entry points
 │   ├── sandboxd/             # Host daemon & Windows->WSL2 Firecracker supervisor
 │   ├── sandboxctl/           # CLI client & MCP harness installer
