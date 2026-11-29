@@ -41,14 +41,16 @@ ${site.install.mcp.claude}
 ${site.install.mcp.codex}
 \`\`\`
 
-## Documentation & Interactive Pages
+## Interactive & Machine-Readable Entry Points
 
 - [Home Studio](${site.url}): Interactive CLI VM simulator, Runtime Matrix & Speed Lab
 - [MK-IV 3D Hypervisor Cutaway](${site.cutawayUrl}): Interactive Three.js microVM blueprint & CLI
-- [Engineering Guides Hub](${site.guidesUrl}): Complete multi-OS, security, MCP & comparison docs
-- [Complete LLM Context Specification](${site.url}/llms-full.txt)
+- [Key Points, Comparisons & Glossary](${site.url}/topics): 80 verified key points, 24 glossary entities & matrix
+- [Engineering Guides Hub (${SEO_GUIDES.length} Guides)](${site.guidesUrl}): Complete multi-OS, security, MCP & comparison docs
+- [Complete Markdown Context Specification](${site.url}/llms-full.txt)
+- [Structured AI Knowledge JSON Feed](${site.url}/ai-data.json)
 
-## Guides Index
+## Guides Index (${SEO_GUIDES.length} Guides)
 
 ${guideLinks}
 

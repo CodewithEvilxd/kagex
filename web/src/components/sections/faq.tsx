@@ -80,12 +80,18 @@ export function Faq() {
             lead="Everything you need to know about local isolation, Windows WSL2 parity, ghost secrets, and reversible diffs."
           />
           <FaqRatingCard />
-          <div className="mt-5">
+          <div className="mt-5 flex flex-wrap gap-2.5">
             <Link
               href="/guides"
               className="kx-para kx-para-hover inline-flex bg-chip px-4 py-1.5 font-mono text-[12px] font-bold text-ink shadow-[3px_3px_0_var(--sk-acc)] hover:bg-pri hover:text-white"
             >
-              <span className="kx-unskew">Browse {SEO_GUIDES.length} Engineering Guides →</span>
+              <span className="kx-unskew">Browse {SEO_GUIDES.length} Guides →</span>
+            </Link>
+            <Link
+              href="/topics"
+              className="kx-para kx-para-hover inline-flex bg-bg px-4 py-1.5 font-mono text-[12px] font-bold text-ink shadow-[3px_3px_0_var(--sk-soft)] hover:bg-chip"
+            >
+              <span className="kx-unskew">Key Points &amp; Glossary →</span>
             </Link>
           </div>
         </div>

@@ -5,27 +5,28 @@ import { SiteFooter } from "@/components/sections/site-footer";
 import { GuidesHub } from "@/components/seo/guides-hub";
 import { JsonLd } from "@/components/structured-data";
 import { Logo } from "@/components/ui/logo";
-import { GLOBAL_SEO_KEYWORDS, SEO_GUIDES, SEO_LAST_MODIFIED } from "@/lib/seo-guides";
+import { SEO_GUIDES, SEO_LAST_MODIFIED } from "@/lib/seo-guides";
+import { EXTENDED_SEO_KEYWORDS } from "@/lib/seo-keypoints";
 import { site } from "@/site.config";
 
 export const metadata: Metadata = {
   title: "Engineering Guides, MCP Setups & MicroVM Security Playbooks",
   description:
-    "Explore 28 technical guides for Kagex: Antigravity, Cursor, Claude Code & Codex MCP isolation, Apple Virtualization.framework, Firecracker KVM, Windows WSL2, Ghost Secrets, and E2B/Docker comparisons.",
+    "Explore 31 technical guides for Kagex: Antigravity, Cursor, Claude Code & Codex MCP isolation, Apple Virtualization.framework, Firecracker KVM, Windows WSL2, Ghost Secrets, and E2B/Docker comparisons.",
   alternates: { canonical: "/guides" },
-  keywords: [...GLOBAL_SEO_KEYWORDS],
+  keywords: [...EXTENDED_SEO_KEYWORDS],
   openGraph: {
     type: "website",
     url: site.guidesUrl,
     title: "Kagex Engineering Guides & MicroVM Documentation Hub",
     description:
-      "Architecture guides, security deep dives, CLI tutorials, and comparisons for disposable local Linux microVMs.",
+      "31 architecture guides, security deep dives, CLI tutorials, and comparisons for disposable local Linux microVMs.",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Kagex Engineering Guides" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Kagex Engineering Guides & Security Hub",
-    description: "28 deep technical guides for AI coding agent microVM sandboxing.",
+    description: "31 deep technical guides for AI coding agent microVM sandboxing.",
     images: ["/twitter-image"],
   },
 };
@@ -71,6 +72,9 @@ export default function GuidesPage() {
             </Link>
           </div>
           <div className="flex items-center gap-2.5 font-mono text-[11.5px] font-bold">
+            <Link href="/topics" className="text-pri-deep hover:underline">
+              Key Points (80)
+            </Link>
             <Link href="/#how-it-works" className="hidden text-fg-muted hover:text-ink sm:inline">
               Live VM CLI
             </Link>

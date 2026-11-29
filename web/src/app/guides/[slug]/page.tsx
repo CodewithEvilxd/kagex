@@ -5,8 +5,18 @@ import { SiteFooter } from "@/components/sections/site-footer";
 import { GuideCodeBlock } from "@/components/seo/guide-code-block";
 import { JsonLd } from "@/components/structured-data";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { getGuideBySlug, getRelatedGuides, SEO_GUIDES, SEO_LAST_MODIFIED } from "@/lib/seo-guides";
+import { getGuideBySlug, getRelatedGuides, SEO_GUIDES, SEO_LAST_MODIFIED, type GuideCategory } from "@/lib/seo-guides";
+import { KEY_POINT_PILLARS } from "@/lib/seo-keypoints";
 import { site } from "@/site.config";
+
+const CATEGORY_TO_PILLAR: Record<GuideCategory, string> = {
+  "Agent Integrations": "mcp-harness-wiring",
+  "Platforms & Hypervisors": "isolation-kernel",
+  "Security & Zero-Trust": "ghost-secrets-vault",
+  Comparisons: "speed-cow-pool",
+  "Speed & Workflows": "workspace-sync-undo",
+  "Observability & API": "sdks-api-storage",
+};
 
 export async function generateStaticParams() {
   return SEO_GUIDES.map((g) => ({ slug: g.slug }));
@@ -48,6 +58,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
   if (!guide) notFound();
 
   const related = getRelatedGuides(guide);
+  const pillar = KEY_POINT_PILLARS.find((p) => p.id === CATEGORY_TO_PILLAR[guide.category]);
   const canonicalUrl = `${site.url}/guides/${guide.slug}`;
 
   const schema = {
@@ -139,6 +150,30 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
 
           {/* Command / Code Snippet */}
           <GuideCodeBlock title={guide.codeTitle} code={guide.code} />
+
+          {/* Key Engineering Takeaways */}
+          {pillar && (
+            <section aria-labelledby="key-points-heading" className="sk-cel-card mt-8 p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 id="key-points-heading" className="font-display text-[20px] font-black text-ink">
+                  Key Engineering Points · {pillar.title}
+                </h2>
+                <Link href={`/topics#${pillar.id}`} className="font-mono text-[11px] font-bold text-pri-deep hover:underline">
+                  All {pillar.points.length} key points →
+                </Link>
+              </div>
+              <ul className="mt-4 grid grid-cols-1 gap-2.5 text-[13.5px] leading-[1.55] text-fg-muted sm:grid-cols-2">
+                {pillar.points.slice(0, 6).map((pt, idx) => (
+                  <li key={pt} className="flex items-start gap-2 rounded-[8px] border border-line bg-chip/30 p-3">
+                    <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded border border-ink bg-bg font-mono text-[10px] font-extrabold text-ink">
+                      {idx + 1}
+                    </span>
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {/* Deep Technical Sections */}
           <div className="mt-9 space-y-6">

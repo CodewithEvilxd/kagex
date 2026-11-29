@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SakugaToastHost } from "@/components/ui/sakuga-toast";
-import { GLOBAL_SEO_KEYWORDS } from "@/lib/seo-guides";
+import { EXTENDED_SEO_KEYWORDS } from "@/lib/seo-keypoints";
 import { site } from "@/site.config";
 import "@fontsource-variable/nunito";
 import "@fontsource-variable/nunito/wght-italic.css";
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   publisher: site.author,
   category: "DeveloperApplication",
   alternates: { canonical: "/" },
-  keywords: [...GLOBAL_SEO_KEYWORDS],
+  keywords: [...EXTENDED_SEO_KEYWORDS],
   robots: {
     index: true,
     follow: true,

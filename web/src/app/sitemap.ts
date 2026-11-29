@@ -22,6 +22,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [og],
     },
     {
+      url: `${site.url}/topics`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.92,
+      images: [og],
+    },
+    {
       url: site.guidesUrl,
       lastModified,
       changeFrequency: "weekly",
@@ -39,13 +46,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${site.url}/llms.txt`,
       lastModified,
       changeFrequency: "weekly",
-      priority: 0.65,
+      priority: 0.7,
     },
     {
       url: `${site.url}/llms-full.txt`,
       lastModified,
       changeFrequency: "weekly",
-      priority: 0.65,
+      priority: 0.7,
+    },
+    {
+      url: `${site.url}/ai-data.json`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.7,
     },
   ];
 }
