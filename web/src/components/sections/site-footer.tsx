@@ -6,10 +6,10 @@ import { site } from "@/site.config";
 import { FooterForest } from "./footer-forest";
 
 const NAV_LINKS = [
-  { href: "#how-it-works", label: "Architecture" },
-  { href: "#speed", label: "Benchmarks" },
-  { href: "#get-started", label: "Get started" },
-  { href: "#faq", label: "FAQs" },
+  { href: "/#how-it-works", label: "Architecture" },
+  { href: "/#speed", label: "Benchmarks" },
+  { href: "/#get-started", label: "Get started" },
+  { href: "/guides", label: "Guides" },
   { href: "/cutaway", label: "3D Sheet" },
 ];
 

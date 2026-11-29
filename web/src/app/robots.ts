@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/site.config";
 
-// Search engines and AI crawlers are all welcome; they are named explicitly so a
-// crawler that only honours its own user-agent group still sees an allow.
+// Search engines and AI crawlers are all explicitly welcomed so every bot
+// honoring only its own User-agent group can index Kagex pages and guides.
 const AI_CRAWLERS = [
   "GPTBot",
   "OAI-SearchBot",
@@ -27,7 +27,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "*", allow: "/" },
       { userAgent: AI_CRAWLERS, allow: "/" },
     ],
-    sitemap: `${site.url}/sitemap.xml`,
+    sitemap: [`${site.url}/sitemap.xml`, `${site.url}/sitemap-index.xml`],
     host: site.url,
   };
 }

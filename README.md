@@ -1,6 +1,6 @@
 <div align="center">
   <br />
-  <a href="https://nishantgaurav.site">
+  <a href="https://kagex.vercel.app/">
     <img src="web/public/logo.png" alt="Kagex Logo" width="144" />
   </a>
 
@@ -16,6 +16,7 @@
   </p>
 
   <p>
+    <a href="https://kagex.vercel.app/"><img src="https://img.shields.io/badge/Live-kagex.vercel.app-ff5fa8?style=for-the-badge&labelColor=1d1a4a" alt="Live: kagex.vercel.app" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-8f8df7?style=for-the-badge&labelColor=1d1a4a" alt="License: MIT" /></a>
     <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.27+-8f8df7?style=for-the-badge&logo=go&logoColor=white&labelColor=1d1a4a" alt="Go 1.27+" /></a>
     <a href="#platform-support"><img src="https://img.shields.io/badge/Platforms-macOS%20|%20Linux%20|%20Windows-ff5fa8?style=for-the-badge&labelColor=1d1a4a" alt="Platforms: macOS, Linux, Windows" /></a>
@@ -462,10 +463,11 @@ docker compose -f infra/observability/docker-compose.yml up -d
 
 ## Web Interface & 3D Cutaway
 
-The [`web/`](web) workspace ships Kagex's companion Next.js 16 + React 19 + Three.js application:
+The [`web/`](web) workspace powers Kagex's live Next.js 16 + React 19 + Three.js application at **[kagex.vercel.app](https://kagex.vercel.app/)**:
 
-- **Landing Studio (`/`)**: Interactive cel-shaded 3D workstation, `#how-it-works` live `$ sandboxctl` simulator (`ls`, `exec`, `curl`, `allow add`, `diff`, `apply`, `undo`) with live **Policy** & **Ghost Secrets** drawers, a 12-tile **Runtime Matrix** that traces straight into `#1–#10` 3D subsystem callouts, plus the **Speed Lab** boot/concurrency simulator.
-- **MK-IV Hypervisor Cutaway (`/cutaway`)**: Full-viewport engineering drafting blueprint (`KGX-VM-002`) with live Three.js blade cutaway, interactive `#1–#10` hardware callouts, analog throughput gauge, 4-phase cycle timeline, `Trace | Policy | Diff` inspector, and integrated CLI terminal.
+- **Landing Studio ([`/`](https://kagex.vercel.app/))**: Interactive cel-shaded 3D workstation, `#how-it-works` live `$ sandboxctl` simulator (`ls`, `exec`, `curl`, `allow add`, `diff`, `apply`, `undo`) with live **Policy** & **Ghost Secrets** drawers, a 12-tile **Runtime Matrix** that traces straight into `#1–#10` 3D subsystem callouts, plus the **Speed Lab** boot/concurrency simulator.
+- **MK-IV Hypervisor Cutaway ([`/cutaway`](https://kagex.vercel.app/cutaway))**: Full-viewport engineering drafting blueprint (`KGX-VM-002`) with live Three.js blade cutaway, interactive `#1–#10` hardware callouts, analog throughput gauge, 4-phase cycle timeline, `Trace | Policy | Diff` inspector, and integrated CLI terminal.
+- **Engineering Guides & AI/SEO Discovery ([`/guides`](https://kagex.vercel.app/guides))**: 31 statically pre-rendered technical guides, search/topic hub, JSON-LD (`SoftwareApplication`, `TechArticle`, `FAQPage`, `BreadcrumbList`), multi-sitemap endpoints (`/sitemap.xml`, `/sitemap-index.xml`, `/sitemap-pages.xml`, `/sitemap-guides.xml`, `/sitemap-ai.xml`), plus `/llms.txt` and `/llms-full.txt`.
 
 ```bash
 cd web && bun install && bun run dev

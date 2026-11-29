@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Section, SectionHeader } from "@/components/ui/section-header";
+import { SEO_GUIDES } from "@/lib/seo-guides";
 import { FaqRatingCard } from "./faq-rating-card";
 
 const code = "sk-code-chip";
@@ -78,6 +80,14 @@ export function Faq() {
             lead="Everything you need to know about local isolation, Windows WSL2 parity, ghost secrets, and reversible diffs."
           />
           <FaqRatingCard />
+          <div className="mt-5">
+            <Link
+              href="/guides"
+              className="kx-para kx-para-hover inline-flex bg-chip px-4 py-1.5 font-mono text-[12px] font-bold text-ink shadow-[3px_3px_0_var(--sk-acc)] hover:bg-pri hover:text-white"
+            >
+              <span className="kx-unskew">Browse {SEO_GUIDES.length} Engineering Guides →</span>
+            </Link>
+          </div>
         </div>
         <div data-reveal>
           <Accordion type="single" collapsible defaultValue="q0">

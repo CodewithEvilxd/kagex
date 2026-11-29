@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SakugaToastHost } from "@/components/ui/sakuga-toast";
+import { GLOBAL_SEO_KEYWORDS } from "@/lib/seo-guides";
 import { site } from "@/site.config";
 import "@fontsource-variable/nunito";
 import "@fontsource-variable/nunito/wght-italic.css";
@@ -14,35 +15,18 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: site.title,
+  title: {
+    default: site.title,
+    template: "%s · Kagex",
+  },
   description: site.description,
   applicationName: site.name,
   authors: [{ name: site.author, url: site.portfolio }],
   creator: site.author,
   publisher: site.author,
-  category: "Developer Tools",
+  category: "DeveloperApplication",
   alternates: { canonical: "/" },
-  keywords: [
-    "Kagex",
-    "AI agent sandbox",
-    "local sandbox for AI agents",
-    "microVM",
-    "disposable Linux VM",
-    "code execution sandbox",
-    "secure code execution",
-    "MCP server",
-    "Antigravity MCP",
-    "Cursor MCP",
-    "Claude Code MCP",
-    "Codex MCP",
-    "E2B alternative",
-    "Apple Virtualization.framework",
-    "Firecracker KVM",
-    "Windows WSL2 sandbox",
-    "Linux KVM sandbox",
-    "macOS sandbox",
-    "open source",
-  ],
+  keywords: [...GLOBAL_SEO_KEYWORDS],
   robots: {
     index: true,
     follow: true,
@@ -57,17 +41,25 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "/",
+    url: site.url,
     siteName: site.name,
     title: site.title,
     description: site.description,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Kagex — zero-trust local Linux microVMs for AI coding agents",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: site.title,
     description: site.description,
+    images: ["/twitter-image"],
   },
-  // set in Vercel once Google Search Console gives you a verification token
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION && {
     verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION },
   }),
