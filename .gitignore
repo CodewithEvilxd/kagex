@@ -1,23 +1,57 @@
-# Binaries and build artifacts
+# Build outputs & Go binaries
 /_out/
 *.exe
+*.dll
+*.so
+*.dylib
 *.test
+*.out
+*.prof
+coverage.*
 
-# Logs, caches, and local databases
+# Runtime state, databases, sockets & logs
 *.db
+*.db-wal
+*.db-shm
+*.sock
+*.pid
 *.log
+
+# Node, Bun & Next.js caches (covers root & web/)
+node_modules/
+.next/
+.vercel/
+*.tsbuildinfo
+.eslintcache
+
+# Python caches & virtual environments
 __pycache__/
 *.pyc
 *.pyo
+.venv/
 
-# Env and secret files
+# Secrets, tokens & local TLS certificates
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.crt
+*.p12
 
-# OS and editor noise
+# Local MCP / agent test installations in repo root
+/.agents/
+/.claude/
+/.cursor/
+/.codex/
+
+# OS & editor files
 .DS_Store
 Thumbs.db
+Desktop.ini
 .idea/
+.vscode/
 *.swp
+*.bak
+*.tmp
 *~
